@@ -1,0 +1,198 @@
+import React from 'react';
+import { 
+  Monitor, 
+  Settings, 
+  CheckCircle2, 
+  ExternalLink, 
+  Cpu, 
+  PieChart, 
+  ShieldCheck, 
+  Award,
+  Info
+} from 'lucide-react';
+
+export default function App() {
+  const criteria = [
+    { name: "Стоимость", weight: "40%", description: "Определяющий критерий доступности для бюджетов образовательных учреждений.", icon: <PieChart className="w-5 h-5 text-amber-600" /> },
+    { name: "ОС и локализация", weight: "30%", description: "Наличие российской ОС, отечественного процессора и специализированного ПО.", icon: <ShieldCheck className="w-5 h-5 text-amber-600" /> },
+    { name: "Технические параметры", weight: "20%", description: "Объемы оперативной и встроенной памяти, наличие встроенных камер и микрофонов.", icon: <Cpu className="w-5 h-5 text-amber-600" /> },
+    { name: "Соответствие нормативам", weight: "10%", description: "Удовлетворение требованиям ФГОС и СанПиН для школ (65\", матовый экран, мультитач).", icon: <CheckCircle2 className="w-5 h-5 text-amber-600" /> }
+  ];
+
+  const panels = [
+    {
+      rank: 1,
+      model: "BM Group 65\" Intellect",
+      price: "~190 000 руб.",
+      specs: "4K UHD, 20 касаний, 8 ГБ ОЗУ, 128 ГБ SSD",
+      os: "Android / опционально Linux",
+      justification: "Лидер по критерию стоимости. Предлагает мощные базовые технические характеристики (вдвое больше ОЗУ по сравнению с аналогами в этом сегменте) за минимальный бюджет.",
+      searchLink: "https://yandex.ru/search/?text=купить+BM+Group+65+Intellect+интерактивная+панель"
+    },
+    {
+      rank: 2,
+      model: "TeachTouch 65\" (TT-R2-65U)",
+      price: "~229 500 – 269 800 руб.",
+      specs: "4K UHD, 20 касаний, встроенная камера",
+      os: "ОС «Альт Образование» (Базальт СПО)",
+      justification: "Идеальный баланс. Наивысший балл за программную среду: панель работает на защищенной российской ОС, созданной специально для школ, и включает готовые учебные материалы.",
+      searchLink: "https://yandex.ru/search/?text=купить+TeachTouch+65+TT-R2-65U"
+    },
+    {
+      rank: 3,
+      model: "Exell 65RU",
+      price: "~245 000 – 305 000 руб.",
+      specs: "4K UHD, 20 касаний, встроенная камера и микрофоны",
+      os: "Android 13 (с обновлением до 14)",
+      justification: "Отличное соотношение цены и «железа». Наличие современных модулей связи (камеры, микрофоны) и свежей версии Android делает ее отличным выбором для гибридного обучения.",
+      searchLink: "https://yandex.ru/search/?text=купить+Exell+65RU+интерактивная+панель"
+    },
+    {
+      rank: 4,
+      model: "NexTouch NextPanel 65\"",
+      price: "~256 250 руб.",
+      specs: "4K UHD, 20 касаний, 4 ГБ ОЗУ, 32 ГБ ПЗУ",
+      os: "Android 8.0",
+      justification: "Известное и проверенное решение от крупного отечественного производителя. Надежная инфракрасная технология, однако базовые объемы памяти скромнее, чем у конкурентов выше.",
+      searchLink: "https://yandex.ru/search/?text=купить+NexTouch+NextPanel+65"
+    },
+    {
+      rank: 5,
+      model: "Stark Baikal 65\"",
+      price: "~355 000 – 455 000 руб.",
+      specs: "4K UHD, 20 касаний, встроенный Wi-Fi и аудио",
+      os: "Linux, оболочка BM Aura",
+      justification: "Безусловный лидер по уровню импортозамещения благодаря встроенному российскому процессору Baikal (Уровень 1 локализации). Рейтинг снижен исключительно из-за высокой цены, делающей массовую закупку затруднительной.",
+      searchLink: "https://yandex.ru/search/?text=купить+Stark+Baikal+65"
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-orange-50 text-slate-800 font-sans pb-20 selection:bg-amber-200 selection:text-amber-900">
+      
+      {/* Шапка страницы */}
+      <header className="bg-white/80 backdrop-blur-md border-b border-orange-200 sticky top-0 z-10 shadow-sm">
+        <div className="max-w-6xl mx-auto px-6 h-20 flex items-center gap-3">
+          <Monitor className="w-8 h-8 text-amber-600" />
+          <h1 className="text-xl md:text-2xl font-semibold text-slate-900 tracking-tight">
+            Рейтинг интерактивных панелей для школ
+          </h1>
+        </div>
+      </header>
+
+      <main className="max-w-6xl mx-auto px-6 mt-12">
+        
+        {/* Вводная информация / Требования */}
+        <section className="mb-12 bg-white rounded-2xl p-8 border border-orange-200 shadow-sm relative overflow-hidden">
+          <div className="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-amber-100 rounded-full opacity-50 blur-2xl"></div>
+          <div className="flex items-start gap-4 relative z-10">
+            <Info className="w-6 h-6 text-amber-500 shrink-0 mt-1" />
+            <div>
+              <h2 className="text-xl font-semibold text-slate-900 mb-4">Государственные стандарты и требования</h2>
+              <p className="text-slate-700 leading-relaxed">
+                Для оснащения школ интерактивными панелями существуют строгие стандарты. Согласно актуальным требованиям СанПиН и Минпромторга РФ, оборудование для учебных классов должно иметь <strong>диагональ не менее 65 дюймов (165,1 см)</strong>, матовую антибликовую поверхность и поддерживать многопользовательскую работу (мультитач) без «мертвых зон». Кроме того, для участия в госзакупках панели должны числиться в <strong>реестре отечественной промышленной продукции</strong>.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Критерии оценки */}
+        <section className="mb-16">
+          <h2 className="text-2xl font-semibold text-slate-900 mb-6 flex items-center gap-2">
+            <Settings className="w-6 h-6 text-amber-500" />
+            Критерии оценки и веса значимости
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {criteria.map((item, idx) => (
+              <div key={idx} className="bg-white rounded-xl p-6 border border-orange-200 shadow-sm hover:shadow-md transition-shadow hover:border-amber-300">
+                <div className="flex items-center justify-between mb-4">
+                  {item.icon}
+                  <span className="text-sm font-bold text-amber-800 bg-amber-100 px-3 py-1 rounded-full">{item.weight}</span>
+                </div>
+                <h3 className="font-semibold text-slate-900 mb-2">{item.name}</h3>
+                <p className="text-sm text-slate-700 leading-relaxed">{item.description}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Список панелей (Рейтинг) */}
+        <section>
+          <h2 className="text-2xl font-semibold text-slate-900 mb-8 flex items-center gap-2">
+            <Award className="w-6 h-6 text-amber-500" />
+            Топ-5 моделей (65 дюймов)
+          </h2>
+          
+          <div className="space-y-6">
+            {panels.map((panel) => (
+              <article 
+                key={panel.rank} 
+                className="bg-white rounded-2xl border border-orange-200 shadow-sm overflow-hidden flex flex-col md:flex-row transition-all hover:shadow-lg hover:-translate-y-1 hover:border-amber-400"
+              >
+                {/* Левая часть: Основная информация */}
+                <div className="p-6 md:p-8 flex-1 flex flex-col relative">
+                  <div className="flex items-start justify-between gap-4 mb-2">
+                    <h3 className="text-2xl font-bold text-slate-900 flex items-center gap-3">
+                      <span className="flex items-center justify-center w-8 h-8 rounded-full bg-amber-500 text-white text-lg font-bold shadow-md">
+                        {panel.rank}
+                      </span>
+                      {panel.model}
+                    </h3>
+                  </div>
+                  
+                  <div className="text-xl font-semibold text-amber-700 mb-3">
+                    {panel.price}
+                  </div>
+                  
+                  {/* Ссылка на карточку товара */}
+                  <a 
+                    href={panel.searchLink} 
+                    target="_blank" 
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-amber-600 transition-colors mb-6 w-fit"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                    Найти карточку товара
+                  </a>
+
+                  <div className="mt-auto">
+                    <h4 className="text-sm font-semibold text-slate-900 uppercase tracking-wider mb-2">Обоснование оценки</h4>
+                    <p className="text-slate-700 leading-relaxed text-sm md:text-base">
+                      {panel.justification}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Правая колонка: Технические характеристики */}
+                <div className="bg-orange-50/50 border-t md:border-t-0 md:border-l border-orange-100 p-6 md:p-8 w-full md:w-[380px] shrink-0 flex flex-col justify-center">
+                  
+                  <div className="mb-6">
+                    <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Технические параметры</h4>
+                    <ul className="space-y-2">
+                      {panel.specs.split(', ').map((spec, idx) => (
+                        <li key={idx} className="flex items-start gap-2 text-sm text-slate-800">
+                          <CheckCircle2 className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+                          <span>{spec}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">ОС и Локализация</h4>
+                    <div className="inline-flex items-center gap-2 px-3 py-2 bg-white border border-orange-200 rounded-lg text-sm text-slate-800 font-medium w-full shadow-sm">
+                      <Cpu className="w-4 h-4 text-amber-500 shrink-0" />
+                      {panel.os}
+                    </div>
+                  </div>
+
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+      </main>
+    </div>
+  );
+}
